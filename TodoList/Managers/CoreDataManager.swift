@@ -29,6 +29,7 @@ final class CoreDataManager {
                 fatalError("❌ fail to load core data stack\(error.localizedDescription)")
             }
         }
+        persistentComtainer.viewContext.automaticallyMergesChangesFromParent = true
     }
     //MARK: - save context
     func saveContext() {
@@ -42,4 +43,22 @@ final class CoreDataManager {
             }
         }
     }
+}
+
+extension CoreDataManager {
+    /// A static instance for SwiftUI previews (uses in-memory store)
+    static var preview:CoreDataManager = {
+        let manager = CoreDataManager(inMemory: true)
+        let context = manager.persistentComtainer.viewContext
+        
+        // Add sample todo for preview
+        for i in 1...3 {
+            let todo = TodoItem(context: context)
+            todo.title = "Test todo\(i)"
+            todo.isDone = i % 2 == 0
+            todo.dateCreated = Date()
+        }
+        try? context.save()
+        return manager
+    }()
 }

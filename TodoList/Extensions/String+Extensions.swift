@@ -6,3 +6,9 @@
 //
 
 import Foundation
+
+extension String {
+    var emptyOrWhiteSpaces: Bool {
+        trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+}
