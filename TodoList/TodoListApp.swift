@@ -9,9 +9,10 @@ import SwiftUI
 
 @main
 struct TodoListApp: App {
+   private let manager = CoreDataManager()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TodoListScreen(manager: manager)
         }
     }
 }
